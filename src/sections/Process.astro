@@ -1,0 +1,43 @@
+---
+const processSteps = [
+  { step: "01", title: "Discover", desc: "We learn about your goals, audience, content, and project requirements." },
+  { step: "02", title: "Design & Build", desc: "We shape the visual direction and develop your website in clear steps." },
+  { step: "03", title: "Review & Launch", desc: "We test the finished site, make final refinements, and prepare it for launch." },
+];
+---
+
+<section id="process" class="section section--alt">
+  <div class="container">
+    <h2 class="section-heading">Our process</h2>
+    <p class="section-sub">
+      A collaborative process keeps your project clear, focused, and moving
+      from idea to launch.
+    </p>
+    <div class="process-grid">
+      {processSteps.map((item) => (
+        <div class="process-step">
+          <span class="process-number">{item.step}</span>
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .process-step {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border: 1px solid #e5e7eb;
+  }
+  .process-number { display: inline-block; font-size: 2rem; font-weight: 900; color: var(--pink); margin-bottom: .5rem; }
+  .process-step h3 { margin: 0 0 .4rem; }
+  .process-step p  { margin: 0; color: var(--gray-700); }
+</style>

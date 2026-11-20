@@ -1,0 +1,38 @@
+---
+interface Props {
+  title: string;
+  desc: string;
+  image?: string;
+  imageAlt?: string;
+}
+const { title, desc, image, imageAlt = title } = Astro.props;
+---
+
+<article class="card">
+  {image && (
+    <img src={image} alt={imageAlt} class="card-image" loading="lazy" />
+  )}
+  <div class="card-body">
+    <h3 class="card-title">{title}</h3>
+    <p class="card-desc">{desc}</p>
+    <slot />
+  </div>
+</article>
+
+<style>
+  .card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+  .card-image { width: 100%; height: 220px; object-fit: cover; display: block; }
+  .card-body  { padding: 1.25rem; flex: 1; }
+  .card-title { margin: 0 0 .5rem; font-size: 1.15rem; font-weight: 800; color: #111; }
+  .card-desc  { margin: 0; color: #555; line-height: 1.6; }
+</style>

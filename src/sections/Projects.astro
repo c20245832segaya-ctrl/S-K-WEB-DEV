@@ -1,0 +1,49 @@
+---
+import Card from "../components/Card.astro";
+
+const projects = [
+  {
+    title: "Sandy Style Fashion Store",
+    desc: "A fashion storefront concept with a bold visual identity, clear navigation, and confident brand messaging.",
+    image: "/projects/sandy-style-preview.png",
+    imageAlt: "Sandy Style fashion website design preview",
+  },
+  {
+    title: "Sunny Blooms",
+    desc: "A colorful floral business website with a welcoming hero, dark-mode design, and easy-to-use navigation.",
+    image: "/projects/sunny-blooms-preview.png",
+    imageAlt: "Sunny Blooms flower website project preview",
+  },
+  {
+    title: "Waste Less",
+    desc: "An environmental awareness website focused on recycling, sustainable habits, and cleaner living.",
+    image: "/projects/waste-less-preview.png",
+    imageAlt: "Waste Less environmental website project preview",
+  },
+  {
+    title: "Kimberly Duay Portfolio",
+    desc: "A personal portfolio featuring web creation, automation, database management, and systems analysis.",
+    image: "/projects/kimberly-duay-preview.png",
+    imageAlt: "Kimberly Duay portfolio website project preview",
+  },
+];
+---
+
+<section id="projects" class="section section--alt">
+  <div class="container">
+    <h2 class="section-heading">Projects</h2>
+    <p class="section-sub">
+      web design concepts created for brands and online businesses.
+    </p>
+    <div class="card-grid">
+      {projects.map((p) => (
+        <Card
+          title={p.title}
+          desc={p.desc}
+          image={p.image}
+          imageAlt={p.imageAlt}
+        />
+      ))}
+    </div>
+  </div>
+</section>

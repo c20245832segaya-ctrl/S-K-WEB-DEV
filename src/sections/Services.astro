@@ -1,0 +1,92 @@
+---
+import Card from "../components/Card.astro";
+
+const services = [
+  { title: "Website Design", desc: "Clear, engaging page layouts shaped around your brand and your customers." },
+  { title: "Web Development", desc: "Fast, accessible websites built to work smoothly across modern browsers." },
+  { title: "E-commerce", desc: "Online stores that make it easy for customers to browse and purchase." },
+  { title: "Responsive Design", desc: "A consistent experience across phones, tablets, laptops, and desktops." },
+  { title: "Search Optimization", desc: "Solid technical foundations to help customers discover your website." },
+  { title: "Maintenance & Support", desc: "Updates, fixes, and ongoing improvements to keep your site running well." },
+];
+
+const skillGroups = [
+  {
+    title: "Non-Technical Skills",
+    skills: [
+      {
+        title: "Editing Figma",
+        desc: "Able to navigate and edit Figma files to update layouts, text, and visual elements while collaborating with designers.",
+      },
+    ],
+  },
+  {
+    title: "Technical Skills",
+    skills: [
+      {
+        title: "C++",
+        desc: "Proficient in C++ for performance-focused applications, including memory management and object-oriented programming.",
+      },
+      {
+        title: "HTML",
+        desc: "Skilled in writing clean, semantic, and accessible HTML.",
+      },
+      {
+        title: "CSS",
+        desc: "Adept at building responsive layouts with modern CSS, including Flexbox and Grid.",
+      },
+      {
+        title: "Astro",
+        desc: "Experienced in building fast, content-focused websites with Astro’s component-based architecture.",
+      },
+      {
+        title: "JavaScript",
+        desc: "Proficient in modern JavaScript for dynamic, interactive web experiences.",
+      },
+      {
+        title: "PHP",
+        desc: "Skilled in building server-side logic and dynamic web applications with PHP.",
+      },
+    ],
+  },
+];
+---
+
+<section id="services" class="section">
+  <div class="container">
+    <h2 class="section-heading">Services</h2>
+    <p class="section-sub">
+      From the first design sketch to launch and ongoing support, get the
+      practical web services you need to build your online presence.
+    </p>
+    <div class="card-grid">
+      {services.map((s) => <Card title={s.title} desc={s.desc} />)}
+    </div>
+
+    <h3 class="skills-heading">Skills</h3>
+    {skillGroups.map((group) => (
+      <div class="skill-group">
+        <h4>{group.title}</h4>
+        <div class="card-grid">
+          {group.skills.map((skill) => <Card title={skill.title} desc={skill.desc} />)}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .skills-heading {
+    margin: 3.5rem 0 1.5rem;
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+  }
+
+  .skill-group + .skill-group {
+    margin-top: 2rem;
+  }
+
+  .skill-group h4 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+  }
+</style>

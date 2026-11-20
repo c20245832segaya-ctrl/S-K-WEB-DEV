@@ -1,0 +1,43 @@
+<section id="contact" class="section">
+  <div class="container contact-inner">
+    <h2 class="section-heading">Contact</h2>
+    <p class="section-sub">
+      Have a website in mind? Tell us a little about your project and how to
+      reach you.
+    </p>
+    <form class="contact-form" action="#" method="POST">
+      <label>
+        Name
+        <input type="text" name="name" placeholder="Your name" required />
+      </label>
+      <label>
+        Email
+        <input type="email" name="email" placeholder="you@example.com" required />
+      </label>
+      <label>
+        Message
+        <textarea name="message" rows="4" placeholder="What would you like your website to do?" required></textarea>
+      </label>
+      <button type="submit" class="btn btn-pink">Send message</button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact-inner { max-width: 640px; }
+  .contact-form  { display: grid; gap: 1rem; }
+  .contact-form label { display: grid; gap: .35rem; font-weight: 600; }
+  .contact-form input,
+  .contact-form textarea {
+    padding: .75rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: .6rem;
+    font: inherit;
+    background: #fff;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: 2px solid var(--pink);
+    border-color: transparent;
+  }
+</style>

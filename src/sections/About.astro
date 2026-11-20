@@ -1,0 +1,46 @@
+---
+const aboutStats = [
+  { number: "01", label: "Your goals at the center" },
+  { number: "02", label: "Responsive by design" },
+  { number: "03", label: "Built for real people" },
+];
+---
+
+<section id="about" class="section">
+  <div class="container about-grid">
+    <div>
+      <h2 class="section-heading">About S&amp;K Web Studio</h2>
+      <p>
+        S&amp;K Web Studio helps businesses and creators build a confident
+        online presence through thoughtful design and dependable web
+        development.
+      </p>
+      <p>
+        We focus on clear communication, accessible experiences, and responsive
+        websites that make it easy for people to find the information they need.
+      </p>
+    </div>
+    <div class="stats">
+      {aboutStats.map((s) => (
+        <div class="stat">
+          <span class="stat-number">{s.number}</span>
+          <span class="stat-label">{s.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; align-items: start; }
+  .stats      { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  .stat {
+    background: #000; color: #fff; border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: baseline; gap: .75rem;
+  }
+  .stat-number { font-size: 1.8rem; font-weight: 900; color: var(--pink); }
+  .stat-label  { font-size: .95rem; color: #d1d5db; }
+
+  @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+</style>
