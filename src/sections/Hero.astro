@@ -1,27 +1,66 @@
 <header class="hero">
   <div class="container hero-inner">
-    <h1 class="hero-title">
-      Websites built with <span class="accent">craft</span>.<br />
-      Digital experiences with <span class="accent">purpose</span>.
-    </h1>
-    <p class="hero-sub">
-      S&amp;K Web Studio creates thoughtful, responsive websites that help
-      businesses share what they do and connect with their customers.
-    </p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn btn-pink">Start a project</a>
-      <a href="#services" class="btn btn-outline">Explore services</a>
+    <div class="hero-copy">
+      <h1 class="hero-title">
+        Websites built with <span class="accent">craft</span>.<br />
+        Digital experiences with <span class="accent">purpose</span>.
+      </h1>
+      <p class="hero-sub">
+        S&amp;K Web Dev creates thoughtful, responsive websites that help
+        businesses share what they do and connect with their customers.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-pink">Start a project</a>
+        <a href="#services" class="btn btn-outline">Explore services</a>
+      </div>
     </div>
+    <figure class="hero-photo">
+      <img src="/hero-team.jpg" alt="S&K Web Dev team members" />
+    </figure>
   </div>
 </header>
 
 <style>
   .hero { background: #000; color: #fff; padding: 4rem 0 5rem; }
-  .hero-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, .75fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+  .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
   .hero-title { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; margin: 0; font-weight: 900; }
   .hero-sub   { max-width: 55ch; color: #d1d5db; margin: 0; }
   .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .5rem; }
   .accent { color: var(--pink); }
+  .hero-photo {
+    margin: 0;
+    position: relative;
+  }
+  .hero-photo::before {
+    content: "";
+    position: absolute;
+    inset: 14px -14px -14px 14px;
+    border: 2px solid var(--pink);
+    border-radius: 1.25rem;
+  }
+  .hero-photo img {
+    position: relative;
+    width: 100%;
+    height: clamp(360px, 42vw, 470px);
+    object-fit: cover;
+    object-position: center 32%;
+    border-radius: 1.25rem;
+  }
 
-  @media (max-width: 760px) { .hero { padding: 3rem 0 3.5rem; } }
+  @media (max-width: 760px) {
+    .hero { padding: 3rem 0 3.5rem; }
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-photo { width: min(420px, 92%); justify-self: center; }
+    .hero-photo img { height: 380px; }
+  }
+
+  @media (max-width: 430px) {
+    .hero-photo img { height: 330px; }
+  }
 </style>
